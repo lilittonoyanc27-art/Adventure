@@ -1,0 +1,6 @@
+{
+  "name": "Ser o Estar: 3D Adventure",
+  "description": "An interactive 3D board adventure game for learning Spanish 'Ser' and 'Estar' verbs from Armenian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

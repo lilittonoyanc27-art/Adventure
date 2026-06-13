@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", "Noto Sans Armenian", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom styles for 3D Travel Board & 3D Dice */
+
+.perspective-board-container {
+  perspective: 1200px;
+  perspective-origin: 50% 60%;
+}
+
+.isometric-board {
+  transform: rotateX(48deg) rotateZ(-12deg) translateY(-20px);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.isometric-board:hover {
+  transform: rotateX(44deg) rotateZ(-10deg) translateY(-10px);
+}
+
+.tile-3d-shadow {
+  transform: translateZ(10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 3D Dice Styling */
+.dice-scene {
+  width: 90px;
+  height: 90px;
+  perspective: 400px;
+}
+
+.dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.dice-face {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 4px solid #ffffff;
+  border-radius: 16px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Dot patterns for simple beautiful dice representation */
+.dice-dot-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 54px;
+  height: 54px;
+}
+
+.dice-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ef4444; /* Spanish red dot */
+  align-self: center;
+  justify-self: center;
+}
+
+/* Position dots correct coordinates */
+.dot-1 { grid-area: 2 / 2; }
+.dot-2a { grid-area: 1 / 1; }
+.dot-2b { grid-area: 3 / 3; }
+.dot-3a { grid-area: 1 / 1; }
+.dot-3b { grid-area: 2 / 2; }
+.dot-3c { grid-area: 3 / 3; }
+.dot-4a { grid-area: 1 / 1; }
+.dot-4b { grid-area: 1 / 3; }
+.dot-4c { grid-area: 3 / 1; }
+.dot-4d { grid-area: 3 / 3; }
+.dot-5a { grid-area: 1 / 1; }
+.dot-5b { grid-area: 1 / 3; }
+.dot-5c { grid-area: 2 / 2; }
+.dot-5d { grid-area: 3 / 1; }
+.dot-5e { grid-area: 3 / 3; }
+.dot-6a { grid-area: 1 / 1; }
+.dot-6b { grid-area: 1 / 3; }
+.dot-6c { grid-area: 2 / 1; }
+.dot-6d { grid-area: 2 / 3; }
+.dot-6e { grid-area: 3 / 1; }
+.dot-6f { grid-area: 3 / 3; }
+
+/* 3D placements of dice faces */
+.face-1 { transform: rotateY(0deg) translateZ(45px); background: #fef08a; border-color: #eab308; } /* yellow gold hue */
+.face-2 { transform: rotateY(90deg) translateZ(45px); background: white; border-color: #ef4444; }
+.face-3 { transform: rotateY(180deg) translateZ(45px); background: white; border-color: #ef4444; }
+.face-4 { transform: rotateY(-90deg) translateZ(45px); background: white; border-color: #ef4444; }
+.face-5 { transform: rotateX(90deg) translateZ(45px); background: white; border-color: #ef4444; }
+.face-6 { transform: rotateX(-90deg) translateZ(45px); background: #fef08a; border-color: #eab308; }
+
+/* Rotation target states */
+.dice-cube.roll-1 { transform: rotateX(360deg) rotateY(360deg); }
+.dice-cube.roll-2 { transform: rotateX(360deg) rotateY(450deg); }
+.dice-cube.roll-3 { transform: rotateX(360deg) rotateY(540deg); }
+.dice-cube.roll-4 { transform: rotateX(360deg) rotateY(270deg); }
+.dice-cube.roll-5 { transform: rotateX(450deg) rotateY(360deg); }
+.dice-cube.roll-6 { transform: rotateX(270deg) rotateY(360deg); }
+
+/* Animation helper for the dice roll spinning */
+@keyframes dicro-spin {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(1440deg) rotateY(1080deg) rotateZ(720deg); }
+}
+
+.dice-spinning {
+  animation: dicro-spin 1s ease-in-out infinite;
+}
+
+/* Glowing golden chest card */
+.gold-glow {
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+  animation: chest-glow-pulse 2s infinite alternate;
+}
+
+@keyframes chest-glow-pulse {
+  0% {
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+    transform: translateY(0px) rotateX(12deg);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(234, 179, 8, 0.8), 0 0 45px rgba(234, 179, 8, 0.4);
+    transform: translateY(-8px) rotateX(12deg);
+  }
+}
+
+/* Elegant custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(239, 68, 68, 0.5);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.8);
+}
+
+/* Vibrant Palette Dynamic Styles */
+.vibrant-bg {
+  background: linear-gradient(to bottom, #0ea5e9 0%, #38bdf8 40%, #4ade80 40%, #16a34a 100%);
+}
+
+.grid-floor-vibrant {
+  width: 200%;
+  height: 150%;
+  background-image: radial-gradient(circle at 2px 2px, #ffffff33 1px, transparent 0);
+  background-size: 40px 40px;
+  transform: rotateX(60deg) translateX(-25%);
+  transform-origin: top;
+  position: absolute;
+  top: 0;
+  animation: floorMove 12s linear infinite;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+@keyframes floorMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 400px;
+  }
+}
+
+.stat-card-vibrant {
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(12px);
+  border-radius: 1.25rem;
+  box-shadow: 0 15px 30px -10px rgba(15, 23, 42, 0.15), 0 1px 3px rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
